@@ -1,0 +1,207 @@
+# CodSoft Internship Task 5
+# Student Management System
+
+import json
+import os
+
+
+class Student:
+    def __init__(self, roll_no, name, grade, age):
+        self.roll_no = roll_no
+        self.name = name
+        self.grade = grade
+        self.age = age
+
+    def to_dict(self):
+        return {
+            "Roll No": self.roll_no,
+            "Name": self.name,
+            "Grade": self.grade,
+            "Age": self.age
+        }
+
+
+class StudentManagementSystem:
+    FILE_NAME = "students.json"
+
+    def __init__(self):
+        self.students = []
+        self.load_students()
+
+    # Load data from file
+    def load_students(self):
+        if os.path.exists(self.FILE_NAME):
+            with open(self.FILE_NAME, "r") as file:
+                try:
+                    data = json.load(file)
+                    self.students = data
+                except:
+                    self.students = []
+
+    # Save data to file
+    def save_students(self):
+        with open(self.FILE_NAME, "w") as file:
+            json.dump(self.students, file, indent=4)
+
+    # Add Student
+    def add_student(self):
+        print("\n----- Add Student -----")
+
+        roll_no = input("Enter Roll Number: ").strip()
+
+        if not roll_no:
+            print("Roll Number cannot be empty!")
+            return
+
+        for student in self.students:
+            if student["Roll No"] == roll_no:
+                print("Student with this Roll Number already exists!")
+                return
+
+        name = input("Enter Name: ").strip()
+
+        if not name:
+            print("Name cannot be empty!")
+            return
+
+        grade = input("Enter Grade: ").strip()
+
+        if not grade:
+            print("Grade cannot be empty!")
+            return
+
+        try:
+            age = int(input("Enter Age: "))
+
+            if age <= 0:
+                print("Age must be positive!")
+                return
+
+        except ValueError:
+            print("Invalid Age!")
+            return
+
+        student = Student(roll_no, name, grade, age)
+        self.students.append(student.to_dict())
+        self.save_students()
+
+        print("Student Added Successfully!")
+
+    # Display Students
+    def display_students(self):
+        print("\n----- Student Records -----")
+
+        if not self.students:
+            print("No students found!")
+            return
+
+        for student in self.students:
+            print("-" * 40)
+            print(f"Roll No : {student['Roll No']}")
+            print(f"Name    : {student['Name']}")
+            print(f"Grade   : {student['Grade']}")
+            print(f"Age     : {student['Age']}")
+
+    # Search Student
+    def search_student(self):
+        roll_no = input("\nEnter Roll Number to Search: ")
+
+        for student in self.students:
+            if student["Roll No"] == roll_no:
+                print("\nStudent Found!")
+                print("-" * 30)
+                print(f"Roll No : {student['Roll No']}")
+                print(f"Name    : {student['Name']}")
+                print(f"Grade   : {student['Grade']}")
+                print(f"Age     : {student['Age']}")
+                return
+
+        print("Student Not Found!")
+
+    # Edit Student
+    def edit_student(self):
+        roll_no = input("\nEnter Roll Number to Edit: ")
+
+        for student in self.students:
+            if student["Roll No"] == roll_no:
+
+                print("Leave blank to keep existing value.")
+
+                new_name = input(f"New Name ({student['Name']}): ")
+                new_grade = input(f"New Grade ({student['Grade']}): ")
+                new_age = input(f"New Age ({student['Age']}): ")
+
+                if new_name:
+                    student["Name"] = new_name
+
+                if new_grade:
+                    student["Grade"] = new_grade
+
+                if new_age:
+                    try:
+                        student["Age"] = int(new_age)
+                    except ValueError:
+                        print("Invalid Age!")
+                        return
+
+                self.save_students()
+                print("Student Updated Successfully!")
+                return
+
+        print("Student Not Found!")
+
+    # Delete Student
+    def delete_student(self):
+        roll_no = input("\nEnter Roll Number to Delete: ")
+
+        for student in self.students:
+            if student["Roll No"] == roll_no:
+                self.students.remove(student)
+                self.save_students()
+                print("Student Deleted Successfully!")
+                return
+
+        print("Student Not Found!")
+
+    # Main Menu
+    def run(self):
+        while True:
+            print("\n" + "=" * 50)
+            print("      STUDENT MANAGEMENT SYSTEM")
+            print("=" * 50)
+            print("1. Add Student")
+            print("2. Display All Students")
+            print("3. Search Student")
+            print("4. Edit Student")
+            print("5. Delete Student")
+            print("6. Exit")
+
+            choice = input("Enter your choice: ")
+
+            if choice == "1":
+                self.add_student()
+
+            elif choice == "2":
+                self.display_students()
+
+            elif choice == "3":
+                self.search_student()
+
+            elif choice == "4":
+                self.edit_student()
+
+            elif choice == "5":
+                self.delete_student()
+
+            elif choice == "6":
+                print("\nThank You for Using Student Management System!")
+                break
+
+            else:
+                print("Invalid Choice! Please try again.")
+
+
+# Main Program
+if __name__ == "__main__":
+    sms = StudentManagementSystem()
+    sms.run()
