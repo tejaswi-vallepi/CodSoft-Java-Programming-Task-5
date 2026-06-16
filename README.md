@@ -1,6 +1,14 @@
 # CodSoft-Java-Programming-Task-5
 # Student Management System
+Name:Vallepi.Tejaswi
 
+Company:CodSoft
+
+ID:BY26RY205358
+
+Duration:10th june 2026 to 10th july 2026
+
+Domain:Java Programming
 ## Overview
 
 The Student Management System is a Python-based console application developed as part of the CodSoft Internship Program. This project helps manage student records efficiently by allowing users to add, view, search, update, and delete student information. The system stores data permanently using a JSON file, ensuring that records remain available even after the program is closed.
@@ -90,3 +98,8 @@ Through this project, I learned:
 ## Conclusion
 
 The Student Management System is a practical application that demonstrates the use of Python, Object-Oriented Programming, file handling, and data management techniques. It provides an efficient way to manage student information while showcasing fundamental software development skills and best programming practices.
+## Output:
+
+
+https://github.com/user-attachments/assets/7dc414d0-e209-4487-afe0-e2bff43d47d2
+
